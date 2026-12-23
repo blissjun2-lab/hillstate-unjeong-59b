@@ -1,0 +1,71 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          (yes || true) | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Sync data/listings.json to app assets
+        run: python3 tools/sync_assets.py
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare APK file
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk hillstate-unjeong-59b.apk
+          ls -lh hillstate-unjeong-59b.apk
+          sha256sum hillstate-unjeong-59b.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hillstate-unjeong-59b-apk
+          path: hillstate-unjeong-59b.apk
+          if-no-files-found: error
+
+      - name: Publish / update GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "힐스테이트운정 59B 뷰어 (최신 APK)"
+          body: |
+            힐스테이트운정 85.37B㎡(전용 59.98B) 매매 매물·실거래 뷰어 Android APK입니다.
+
+            - 설치: 아래 **hillstate-unjeong-59b.apk**를 눌러 내려받은 뒤 설치하세요. (Android 설정에서 "출처를 알 수 없는 앱 설치 허용" 필요)
+            - 앱 안의 **새로고침** 버튼이 GitHub의 `data/listings.json` 최신 데이터를 바로 받아옵니다.
+            - 데이터 기준 시각은 앱 상단에 표시됩니다.
+          files: hillstate-unjeong-59b.apk
+          overwrite_files: true
+          make_latest: true
