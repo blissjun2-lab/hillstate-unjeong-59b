@@ -11,6 +11,12 @@
 
 > 설치 시 Android 설정에서 "출처를 알 수 없는 앱 설치 허용"이 필요합니다. (이 앱은 디버그 서명 APK입니다.)
 
+## 아이폰 웹앱 (GitHub Pages)
+
+- 주소: <https://blissjun2-lab.github.io/hillstate-unjeong-59b/>
+- 아이폰 **Safari**에서 열고 **공유 → 홈 화면에 추가**를 누르면 네이티브 앱처럼 전체 화면으로 실행됩니다.
+- GitHub Pages는 `docs/` 폴더를 그대로 서빙합니다. 앱과 같은 UI이며, 새로고침 시 같은 출처의 `docs/listings.json` → GitHub raw `data/listings.json` 순서로 최신 데이터를 받아옵니다.
+
 ## 기능
 
 - **59B 매물 51개**: 기본 낮은가격순 정렬, 호가 · 동 · 층수 · 향 · 중개사 수 · 확인일 · 변동 배지(↓/↑) · 특징 요약 표시
@@ -34,11 +40,13 @@
 1. `data/listings.json`을 최신 값으로 수정 (앱의 **새로고침** 버튼이 이 파일을 바로 읽습니다)
 2. `main`에 커밋·푸시하면 GitHub Actions가 APK를 다시 빌드하고 `latest` 릴리스의 APK를 자동으로 갱신합니다.
 
-APK에 내장될 데이터를 수동으로 맞추려면:
+APK에 내장될 데이터와 아이폰 웹앱(`docs/`) 데이터를 함께 맞추려면:
 
 ```bash
 python3 tools/sync_assets.py
 ```
+
+이 명령은 `data/listings.json`을 `app/src/main/assets/`와 `docs/`에 동기화하고, `docs/index.html`(iOS PWA 메타 태그 포함)과 `docs/.nojekyll`도 다시 만듭니다.
 
 ## 프로젝트 구조
 
@@ -50,7 +58,11 @@ app/src/main/
   assets/index.html                      # 앱 UI (단일 HTML/CSS/JS)
   assets/listings.json                   # 내장 데이터 사본 (sync_assets.py로 생성)
   assets/listings.js                     # 내장 데이터 (script 태그로 로드)
-tools/sync_assets.py                     # data/listings.json -> assets 동기화
+docs/index.html                          # GitHub Pages 아이폰 웹앱 UI (앱 index.html + iOS PWA 메타)
+docs/listings.json, docs/listings.js     # 아이폰 웹앱 데이터 사본 (sync_assets.py로 생성)
+docs/.nojekyll                           # GitHub Pages Jekyll 건너뛰기
+docs/apple-touch-icon.png                # 홈 화면 아이콘
+tools/sync_assets.py                     # data/listings.json -> assets + docs 동기화
 .github/workflows/build-apk.yml          # APK 빌드 + Release 자동 게시
 ```
 

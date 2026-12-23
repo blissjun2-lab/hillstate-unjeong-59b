@@ -981,13 +981,7 @@
     });
   }
 
-  function refresh(manual) {
-    if (S.busy) return Promise.resolve();
-    S.busy = true;
-    setRefreshUI(true);
-    if (manual) showToast('최신 데이터를 확인하는 중…', 'info', 1500);
-
-    var url = (S.data && S.data.meta && S.data.meta.rawDataUrl) || RAW_URL;
+  function fetchJsonOnce(url) {
     var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, NETWORK_TIMEOUT_MS) : null;
 
@@ -1001,10 +995,40 @@
       if (timer) clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    }).then(function (json) {
-      if (!json || !Array.isArray(json.listings) || json.listings.length === 0) {
-        throw new Error('데이터 형식 오류');
-      }
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  // 같은 출처(./listings.json, GitHub Pages) → GitHub raw 순서로 시도.
+  // Android 앱(file://)처럼 http(s)가 아니면 GitHub raw만 시도한다.
+  function fetchLatestJson() {
+    var rawUrl = (S.data && S.data.meta && S.data.meta.rawDataUrl) || RAW_URL;
+    var urls = [];
+    if (location.protocol === 'http:' || location.protocol === 'https:') urls.push('listings.json');
+    if (rawUrl && urls.indexOf(rawUrl) < 0) urls.push(rawUrl);
+    var i = 0;
+    function next() {
+      if (i >= urls.length) return Promise.reject(new Error('모든 데이터 소스 연결 실패'));
+      var url = urls[i++];
+      return fetchJsonOnce(url).then(function (json) {
+        if (!json || !Array.isArray(json.listings) || json.listings.length === 0) {
+          throw new Error('데이터 형식 오류');
+        }
+        return json;
+      }).catch(function () { return next(); });
+    }
+    return next();
+  }
+
+  function refresh(manual) {
+    if (S.busy) return Promise.resolve();
+    S.busy = true;
+    setRefreshUI(true);
+    if (manual) showToast('최신 데이터를 확인하는 중…', 'info', 1500);
+
+    return fetchLatestJson().then(function (json) {
       S.data = json;
       S.source = 'live';
       renderAll();
@@ -1012,7 +1036,6 @@
         showToast('최신 데이터로 업데이트했습니다 (' + ((json.meta && json.meta.dataTime) || '') + ')', 'ok', 2500);
       }
     }).catch(function () {
-      if (timer) clearTimeout(timer);
       if (!S.data) {
         if (manual) showToast('데이터를 불러오지 못했습니다', 'warn', 2500);
         return;

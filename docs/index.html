@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- iOS PWA: Safari 공유 → 홈 화면에 추가 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="힐스테이트운정 59B">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+<meta name="color-scheme" content="light dark">
+<title>힐스테이트운정 59B</title>
+<style>
+  :root {
+    --bg: #F1F4FA;
+    --surface: #FFFFFF;
+    --surface-2: #F7F9FC;
+    --text: #0B1526;
+    --text-2: #475569;
+    --muted: #8491A7;
+    --line: #E2E8F1;
+    --line-2: #EEF2F7;
+    --accent: #2563EB;
+    --accent-2: #1D4ED8;
+    --accent-soft: #EAF1FF;
+    --down: #1D4ED8;
+    --down-bg: #E7EFFF;
+    --up: #D92D2D;
+    --up-bg: #FDECEC;
+    --ok: #0C8A5F;
+    --ok-bg: #E3F6EE;
+    --warn: #A15C07;
+    --warn-bg: #FDF1DE;
+    --gray-bg: #EDF0F5;
+    --gray-fg: #55637A;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 22px -14px rgba(15, 23, 42, .22);
+    --hero-1: #1E3A8A;
+    --hero-2: #2563EB;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #141D30;
+      --surface-2: #1A2438;
+      --text: #F1F5FB;
+      --text-2: #B3C0D3;
+      --muted: #7888A1;
+      --line: #263248;
+      --line-2: #1E2A40;
+      --accent: #6EA0FF;
+      --accent-2: #8CB4FF;
+      --accent-soft: #1C2C4E;
+      --down: #7FB0FF;
+      --down-bg: #1A2C4F;
+      --up: #FF7C7C;
+      --up-bg: #3B1D1D;
+      --ok: #4FD3A0;
+      --ok-bg: #123122;
+      --warn: #F5B35B;
+      --warn-bg: #34260F;
+      --gray-bg: #243149;
+      --gray-fg: #AEBDD2;
+      --shadow: none;
+      --hero-1: #111E45;
+      --hero-2: #1E40AF;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; }
+  [hidden] { display: none !important; }
+  .muted { color: var(--muted); font-weight: 400; }
+
+  /* ---------- Header ---------- */
+  .app-header {
+    background: linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 100%);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 18px 16px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 10px 30px -18px rgba(30, 58, 138, .55);
+  }
+  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; }
+  .title-wrap { min-width: 0; }
+  .eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .02em;
+    color: rgba(255, 255, 255, .78);
+    margin-bottom: 4px;
+  }
+  .app-title {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+  }
+  .app-title span {
+    display: inline-block;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 9px;
+    padding: 1px 8px 2px;
+    margin-left: 3px;
+    font-size: .88em;
+    vertical-align: 2px;
+  }
+  .header-stats { margin-top: 7px; font-size: 13px; color: rgba(255, 255, 255, .86); }
+  .header-stats b { color: #fff; font-weight: 700; }
+
+  .refresh-btn {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  .refresh-btn:active { transform: scale(.96); background: rgba(255, 255, 255, .26); }
+  .refresh-btn:disabled { opacity: .65; cursor: default; }
+  .refresh-btn svg { flex: none; }
+  .refresh-btn.spinning svg { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .data-bar {
+    max-width: 760px;
+    margin: 12px auto 0;
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .9);
+  }
+  .data-bar b { color: #fff; font-weight: 700; }
+  .data-bar .muted { color: rgba(255, 255, 255, .68); }
+  .live-dot {
+    flex: none; width: 7px; height: 7px; border-radius: 50%;
+    background: #7CF2B8;
+    box-shadow: 0 0 0 3px rgba(124, 242, 184, .22);
+  }
+  .source-status {
+    max-width: 760px;
+    margin: 7px auto 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, .72);
+    padding-left: 2px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    max-width: 760px;
+    margin: 12px auto 0;
+    padding: 8px 16px;
+    background: var(--bg);
+  }
+  .tab {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 13px;
+    padding: 10px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tab .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--gray-bg);
+    color: var(--gray-fg);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 18px -12px var(--accent);
+  }
+  .tab.active .pill { background: rgba(255, 255, 255, .22); color: #fff; }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---------- Filters ---------- */
+  .filters { margin-top: 6px; }
+  .chips {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 4px 0 6px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 3px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .chip-count { font-weight: 600; opacity: .72; }
+  .chip-count::before { content: "("; }
+  .chip-count::after { content: ")"; }
+  .chip.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .chip.active .chip-count { opacity: .82; }
+
+  .sort-row { margin-top: 4px; }
+  .sort-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 4px;
+  }
+  .sort-group button {
+    border: 0;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .sort-group button.active {
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-top: 8px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 11px 40px 11px 38px;
+    font-size: 14px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  #searchInput::placeholder { color: var(--muted); }
+  #searchInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  #searchInput::-webkit-search-cancel-button { display: none; }
+  .clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: var(--gray-bg);
+    color: var(--gray-fg);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .result-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 2px 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .result-line #resultCount { color: var(--text-2); font-weight: 700; font-size: 13px; }
+
+  /* ---------- Listing cards ---------- */
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .listing {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 15px 13px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .listing.open { border-color: var(--accent); }
+  .l-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center;
+    border-radius: 7px;
+    padding: 2px 7px 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: none;
+  }
+  .st-sea { background: var(--warn-bg); color: var(--warn); }
+  .st-move { background: var(--ok-bg); color: var(--ok); }
+  .st-none { background: var(--gray-bg); color: var(--gray-fg); }
+  .badge.down { background: var(--down-bg); color: var(--down); margin-left: auto; font-size: 12px; }
+  .badge.up { background: var(--up-bg); color: var(--up); margin-left: auto; font-size: 12px; }
+  .l-dong { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .l-floor { color: var(--text-2); font-weight: 500; }
+
+  .l-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .l-price {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .l-price.range { font-size: 19px; }
+  .l-brokers { flex: none; font-size: 12.5px; color: var(--text-2); }
+  .l-brokers b { font-weight: 800; color: var(--accent-2); font-size: 14px; }
+  .l-meta {
+    display: flex; justify-content: space-between; gap: 8px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .l-hint { color: var(--accent-2); font-weight: 600; white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .tag {
+    background: var(--surface-2);
+    border: 1px solid var(--line-2);
+    color: var(--text-2);
+    border-radius: 8px;
+    padding: 2px 7px 3px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .l-desc {
+    display: none;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .listing.open .l-desc { display: block; }
+  .l-desc-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-bottom: 4px; }
+  .l-desc p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 36px 12px;
+    line-height: 1.7;
+  }
+
+  /* ---------- Market tab ---------- */
+  .sec-title {
+    display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    margin: 18px 2px 9px;
+  }
+  .sec-title:first-child { margin-top: 8px; }
+  .sec-title .muted { font-size: 12px; font-weight: 500; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 12px 13px 11px;
+    box-shadow: var(--shadow);
+  }
+  .sum-card.wide { grid-column: 1 / -1; }
+  .sum-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .sum-value {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+  .sum-card.wide .sum-value { font-size: 17px; }
+  .sum-sub { font-size: 11.5px; color: var(--text-2); margin-top: 3px; }
+  .sum-card.accent-hl { border-color: var(--accent); background: var(--accent-soft); }
+  .sum-card.accent-hl .sum-label, .sum-card.accent-hl .sum-sub { color: var(--accent-2); }
+  .sum-card.accent-hl .sum-value { color: var(--accent-2); }
+  .sum-card.accent-hi .sum-value { color: var(--up); }
+  .sum-card.accent-lo .sum-value { color: var(--down); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .table-card { margin-top: 10px; overflow: hidden; }
+  .tx-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .tx-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .tx-table th:first-child, .tx-table td:first-child { padding-left: 12px; }
+  .tx-table th:last-child, .tx-table td:last-child { padding-right: 12px; }
+  .tx-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line-2);
+    vertical-align: middle;
+  }
+  .tx-table tr:last-child td { border-bottom: 0; }
+  .tx-date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 600; }
+  .tx-hidden { color: var(--muted); }
+  .tx-price { font-weight: 800; white-space: nowrap; font-size: 13px; }
+  .tx-badges { white-space: nowrap; }
+  .tx-reg { color: var(--muted); font-size: 11.5px; }
+  .tx-badge {
+    display: inline-block;
+    margin-left: 4px;
+    border-radius: 6px;
+    padding: 1px 5px 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--gray-bg);
+    color: var(--gray-fg);
+  }
+  .tx-badge.hi { background: var(--up-bg); color: var(--up); }
+  .tx-badge.lo { background: var(--down-bg); color: var(--down); }
+  .footnote { font-size: 11.5px; color: var(--muted); margin: 8px 3px 0; line-height: 1.55; }
+
+  .market-card { padding: 4px 14px; margin-top: 2px; }
+  .info-row {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 13px;
+  }
+  .info-row:last-of-type { border-bottom: 0; }
+  .info-k { flex: none; width: 88px; color: var(--muted); font-weight: 600; font-size: 12px; padding-top: 1px; }
+  .info-v { color: var(--text); font-weight: 600; min-width: 0; }
+  .info-v .muted { font-weight: 400; }
+  .info-time {
+    padding: 11px 0 12px;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .info-time b { color: var(--text); }
+
+  .link-buttons { display: grid; gap: 9px; margin-top: 9px; }
+  .ext-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 15px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+  }
+  .ext-btn::after { content: "↗"; color: var(--muted); font-weight: 700; }
+  .ext-btn:active { opacity: .8; }
+  .ext-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .ext-btn.primary::after { color: rgba(255, 255, 255, .85); }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    max-width: min(88vw, 460px);
+    background: #0F172A;
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, transform .2s, visibility .2s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .toast.ok { background: #0C8A5F; }
+  .toast.warn { background: #92400E; }
+  .toast.info { background: #1E3A8A; }
+
+  @media (min-width: 640px) {
+    .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sum-card.wide { grid-column: 1 / -1; }
+    .link-buttons { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-row">
+    <div class="title-wrap">
+      <div class="eyebrow">매매 85.37B㎡ · 전용 59.98B · 파주 목동동</div>
+      <h1 class="app-title">힐스테이트운정 <span>59B</span></h1>
+      <div class="header-stats">매물 <b id="hdrCount">–</b>개 · 중개사 <b id="hdrBrokers">–</b>건</div>
+    </div>
+    <button id="refreshBtn" class="refresh-btn" type="button" aria-label="새로고침">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <polyline points="21 3 21 9 15 9"/>
+      </svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+  <div class="data-bar">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span>데이터 기준 시각: <b id="dataTime">–</b> <span class="muted">(실거래 <span id="txTime">–</span> 확인)</span></span>
+  </div>
+  <div class="source-status" id="sourceStatus">내장 데이터 표시 중</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" type="button" role="tab" data-tab="listings">매물 <span class="pill" id="tabListingsCount">–</span></button>
+  <button class="tab" type="button" role="tab" data-tab="market">실거래·시세 <span class="pill" id="tabMarketCount">–</span></button>
+</nav>
+
+<main>
+  <!-- ================= 매물 탭 ================= -->
+  <section id="tab-listings" class="tab-panel active" aria-label="매물 목록">
+    <div class="filters">
+      <div class="chips" id="chips"></div>
+      <div class="sort-row">
+        <div class="sort-group" id="sortGroup" role="group" aria-label="정렬">
+          <button type="button" data-sort="price_asc" class="active">낮은가격순</button>
+          <button type="button" data-sort="price_desc">높은가격순</button>
+          <button type="button" data-sort="confirm_desc">최신확인순</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="동(906) · 층 · 향 · 키워드 검색 (예: 단독세대, 공실, GTX)" aria-label="매물 검색">
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="result-line">
+        <span id="resultCount">–</span>
+        <span id="activeFilterNote"></span>
+      </div>
+    </div>
+    <div id="listingList" class="list"></div>
+    <div id="emptyState" class="empty" hidden>조건에 맞는 매물이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>
+  </section>
+
+  <!-- ================= 실거래·시세 탭 ================= -->
+  <section id="tab-market" class="tab-panel" aria-label="최근 실거래와 시세">
+    <h2 class="sec-title">최근 1개월 실거래 <span class="muted" id="txRange"></span></h2>
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <div class="card table-card">
+      <table class="tx-table">
+        <thead>
+          <tr>
+            <th>계약일</th>
+            <th>동</th>
+            <th>층</th>
+            <th>거래가격</th>
+            <th>등기 · 배지</th>
+          </tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+    <p class="footnote">※ ‘동 미공개’는 네이버 부동산이 동을 제공하지 않는 거래입니다. 최근 1개월 거래 5건 모두 중개거래이며 취소·해제 거래가 아닙니다.</p>
+
+    <h2 class="sec-title">시세 요약</h2>
+    <div class="card market-card" id="marketInfo"></div>
+
+    <h2 class="sec-title">외부 바로가기</h2>
+    <div class="link-buttons">
+      <a class="ext-btn primary" id="linkNaver" href="https://fin.land.naver.com/complexes/113942">네이버 페이 부동산 열기</a>
+      <a class="ext-btn" id="linkTx" href="https://fin.land.naver.com/complexes/113942/transaction-price?realEstateType=A01&transactionPyeongTypeNumber=1&transactionTradeType=A1">실거래가 상세 열기</a>
+    </div>
+    <p class="footnote">※ 외부 버튼은 휴대폰 기본 브라우저(네이버 부동산)로 열립니다. 새로고침 버튼은 GitHub에 게시된 최신 <b>data/listings.json</b>을 내려받아 앱을 다시 설치하지 않아도 최신 매물·실거래를 보여 줍니다. 네트워크가 없거나 내려받기에 실패하면 내장 데이터를 그대로 표시합니다.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="listings.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var RAW_URL = 'https://raw.githubusercontent.com/blissjun2-lab/hillstate-unjeong-59b/main/data/listings.json';
+  var NETWORK_TIMEOUT_MS = 8000;
+
+  var S = {
+    data: null,
+    source: 'none',      // 'bundled' | 'live' | 'fallback' | 'none'
+    filter: 'all',
+    sort: 'price_asc',
+    query: '',
+    expanded: {},
+    busy: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmtPrice(v) {
+    if (v == null || isNaN(v)) return '-';
+    var n = Number(v);
+    var eok = Math.floor(n / 10000);
+    var man = n % 10000;
+    return eok + '억' + (man ? ' ' + man.toLocaleString('ko-KR') : '');
+  }
+
+  function priceTextOf(x) {
+    if (x.priceText) return x.priceText;
+    if (x.priceMax != null) return fmtPrice(x.price) + ' ~ ' + fmtPrice(x.priceMax);
+    return fmtPrice(x.price);
+  }
+
+  function shortDate(s) {
+    if (!s) return '';
+    var p = String(s).split('-');
+    return p.length === 3 ? p[1] + '.' + p[2] : s;
+  }
+
+  function dotDate(s) { return String(s || '').replace(/-/g, '.'); }
+
+  function datePart(s) { return String(s || '').slice(5).replace('-', '.'); }
+
+  function txTimeShort(m) {
+    var t = (m && m.txCheckedTime) || '';
+    var d = (m && m.dataTime) || '';
+    if (t && d && t.slice(0, 10) === d.slice(0, 10)) return t.slice(11);
+    return t || '-';
+  }
+
+  function maxPrice(x) { return x.priceMax != null ? x.priceMax : x.price; }
+
+  var toastTimer = null;
+  function showToast(msg, kind, ms) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.className = 'toast show ' + (kind || '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast ' + (kind || ''); }, ms || 2200);
+  }
+
+  function setRefreshUI(on) {
+    var b = $('refreshBtn');
+    if (!b) return;
+    b.classList.toggle('spinning', !!on);
+    b.disabled = !!on;
+    var label = b.querySelector('span');
+    if (label) label.textContent = on ? '확인 중' : '새로고침';
+  }
+
+  function updateSourceStatus() {
+    var node = $('sourceStatus');
+    if (!node) return;
+    var text;
+    if (S.source === 'live') {
+      var now = new Date();
+      var hh = ('0' + now.getHours()).slice(-2);
+      var mm = ('0' + now.getMinutes()).slice(-2);
+      text = 'GitHub 최신 데이터 반영됨 · ' + hh + ':' + mm + ' 새로고침';
+    } else if (S.source === 'fallback') {
+      text = '내장 데이터 표시 중 · 최신 데이터 연결 실패(오프라인)';
+    } else if (S.source === 'bundled') {
+      text = '내장 데이터 표시 중';
+    } else {
+      text = '';
+    }
+    node.textContent = text;
+  }
+
+  /* ---------------- 데이터 필터/정렬 ---------------- */
+
+  function counts() {
+    var list = (S.data && S.data.listings) || [];
+    var c = { all: list.length, sea: 0, move: 0, none: 0, change: 0 };
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (x.status === '세안고') c.sea++;
+      else if (x.status === '실입주') c.move++;
+      else if (x.status === '입주조건 미기재') c.none++;
+      if (x.change) c.change++;
+    }
+    return c;
+  }
+
+  function filteredListings() {
+    var q = String(S.query || '').trim().toLowerCase().replace(/\s+/g, '');
+    var list = (S.data && S.data.listings) || [];
+    var arr = list.filter(function (x) {
+      if (S.filter === 'change') {
+        if (!x.change) return false;
+      } else if (S.filter !== 'all') {
+        var want = S.filter === '미기재' ? '입주조건 미기재' : S.filter;
+        if (x.status !== want) return false;
+      }
+      if (!q) return true;
+      var ft = x.floorText || '';
+      var hay = [
+        x.dong, ft, x.direction, x.status, priceTextOf(x),
+        (x.tags || []).join(' '), x.desc || '',
+        ft.indexOf('저') === 0 ? '저층' : '',
+        ft.indexOf('고') === 0 ? '고층' : '',
+        ft.indexOf('중') === 0 ? '중층' : '',
+        ft.indexOf('탑') >= 0 ? '탑층' : ''
+      ].join(' ').toLowerCase().replace(/\s+/g, '');
+      return hay.indexOf(q) >= 0;
+    });
+
+    arr.sort(function (a, b) {
+      if (S.sort === 'price_asc') {
+        return (a.price - b.price) || (maxPrice(a) - maxPrice(b)) || (a.id - b.id);
+      }
+      if (S.sort === 'price_desc') {
+        return (maxPrice(b) - maxPrice(a)) || (a.price - b.price) || (a.id - b.id);
+      }
+      var da = String(a.confirmDate || '');
+      var db = String(b.confirmDate || '');
+      if (da !== db) return da < db ? 1 : -1;
+      return (a.price - b.price) || (a.id - b.id);
+    });
+    return arr;
+  }
+
+  /* ---------------- 렌더링 ---------------- */
+
+  function renderHeader() {
+    var d = S.data;
+    if (!d) return;
+    var m = d.meta || {};
+    var list = d.listings || [];
+    var brokers = m.brokerEntries;
+    if (brokers == null) {
+      brokers = list.reduce(function (acc, x) { return acc + (x.brokers || 0); }, 0);
+    }
+    $('hdrCount').textContent = list.length;
+    $('hdrBrokers').textContent = brokers;
+    $('dataTime').textContent = m.dataTime || '-';
+    $('txTime').textContent = txTimeShort(m);
+    $('tabListingsCount').textContent = list.length;
+    $('tabMarketCount').textContent = (d.transactions || []).length;
+    document.title = m.appName || '힐스테이트운정 59B';
+  }
+
+  function renderChips() {
+    var c = counts();
+    var items = [
+      ['all', '전체', c.all],
+      ['세안고', '세안고', c.sea],
+      ['실입주', '실입주', c.move],
+      ['미기재', '미기재', c.none],
+      ['change', '가격변동', c.change]
+    ];
+    $('chips').innerHTML = items.map(function (it) {
+      return '<button type="button" class="chip' + (S.filter === it[0] ? ' active' : '') +
+        '" data-filter="' + it[0] + '">' + it[1] +
+        '<span class="chip-count">' + it[2] + '</span></button>';
+    }).join('');
+  }
+
+  function renderSort() {
+    var btns = $('sortGroup').querySelectorAll('button[data-sort]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-sort') === S.sort);
+    }
+  }
+
+  function cardHTML(x) {
+    var open = !!S.expanded[x.id];
+    var statusCls = x.status === '세안고' ? 'st-sea' : (x.status === '실입주' ? 'st-move' : 'st-none');
+    var statusLabel = x.status || '';
+    var chg = '';
+    if (x.change) {
+      var arrow = x.change === 'down' ? '↓' : '↑';
+      var n = x.changeCount || 1;
+      chg = '<span class="badge ' + x.change + '">' + arrow + ' ' + n + '</span>';
+    }
+    var conf = datePart(x.confirmDate || '');
+    var rangeCls = x.priceMax != null ? ' range' : '';
+    var tags = (x.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+
+    return '<article class="listing' + (open ? ' open' : '') + '" data-id="' + x.id + '">' +
+      '<div class="l-top">' +
+        '<span class="badge ' + statusCls + '">' + esc(statusLabel) + '</span>' +
+        '<span class="l-dong">' + esc(x.dong) + ' <span class="l-floor">' + esc(x.floorText) + '</span> · ' + esc(x.direction) + '</span>' +
+        chg +
+      '</div>' +
+      '<div class="l-price-row">' +
+        '<div class="l-price' + rangeCls + '">' + esc(priceTextOf(x)) + '</div>' +
+        '<div class="l-brokers">중개사 <b>' + esc(x.brokers) + '</b>곳</div>' +
+      '</div>' +
+      '<div class="l-meta">' +
+        '<span>확인 ' + esc(conf) + '</span>' +
+        '<span class="l-hint">' + (open ? '설명 접기 ▴' : '중개사 설명 보기 ▾') + '</span>' +
+      '</div>' +
+      '<div class="tags">' + tags + '</div>' +
+      '<div class="l-desc">' +
+        '<div class="l-desc-label">중개사 설명 요약</div>' +
+        '<p>' + esc(x.desc || '') + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderList() {
+    if (!S.data) return;
+    var arr = filteredListings();
+    var total = (S.data.listings || []).length;
+    var filterLabel = { all: '전체', '세안고': '세안고', '실입주': '실입주', '미기재': '입주조건 미기재', 'change': '가격변동' }[S.filter] || S.filter;
+    var sortLabel = { price_asc: '낮은가격순', price_desc: '높은가격순', confirm_desc: '최신확인순' }[S.sort] || S.sort;
+    var q = String(S.query || '').trim();
+
+    $('resultCount').textContent = '총 ' + arr.length + '개' + (arr.length !== total ? ' / 전체 ' + total + '개' : '');
+    $('activeFilterNote').textContent = filterLabel + ' · ' + sortLabel + (q ? ' · "' + q + '" 검색' : '');
+    $('listingList').innerHTML = arr.map(cardHTML).join('');
+    $('emptyState').hidden = arr.length !== 0;
+  }
+
+  function renderMarket() {
+    var d = S.data;
+    if (!d) return;
+    var m = d.meta || {};
+    var s = d.summary || {};
+    var txs = d.transactions || [];
+
+    $('txRange').textContent = '(' + (m.txWindow || '') + ' · ' + txs.length + '건)';
+
+    var cards = [
+      { label: '3개월 평균 실거래', value: fmtPrice(s.avg3m), sub: (s.avg3mCount || '') + '건 기준' },
+      { label: '1개월 평균 실거래', value: fmtPrice(s.avg1m), sub: (s.avg1mCount || '') + '건 기준' },
+      { label: '최근 실거래', value: fmtPrice(s.recent), sub: shortDate(s.recentDate) + ' · ' + (s.recentFloor || ''), accent: 'hl' },
+      { label: '최고 실거래', value: fmtPrice(s.high), sub: shortDate(s.highDate) + ' · ' + (s.highFloor || ''), accent: 'hi' },
+      { label: '최저 실거래', value: fmtPrice(s.low), sub: shortDate(s.lowDate) + ' · ' + (s.lowFloor || ''), accent: 'lo' },
+      { label: 'KB시세', value: fmtPrice(s.kb), sub: '평당 1,994만원' },
+      { label: '한국부동산원 시세', value: fmtPrice(s.rebLow) + ' ~ ' + fmtPrice(s.rebHigh), sub: dotDate(s.rebDate) + ' 기준 · 일반평균 ' + fmtPrice(s.rebAvg) + ' · 전세가율 ' + (s.jeonseRate || ''), wide: true }
+    ];
+
+    $('summaryGrid').innerHTML = cards.map(function (c) {
+      return '<div class="sum-card' + (c.wide ? ' wide' : '') + (c.accent ? ' accent-' + c.accent : '') + '">' +
+        '<div class="sum-label">' + esc(c.label) + '</div>' +
+        '<div class="sum-value">' + esc(c.value) + '</div>' +
+        (c.sub ? '<div class="sum-sub">' + esc(c.sub) + '</div>' : '') +
+      '</div>';
+    }).join('');
+
+    $('txBody').innerHTML = txs.map(function (t) {
+      var badge = '';
+      if (t.badge) {
+        badge = '<span class="tx-badge ' + (t.badge === '최고' ? 'hi' : (t.badge === '최저' ? 'lo' : '')) + '">' + esc(t.badge) + '</span>';
+      }
+      var hiddenDong = t.dong === '동 미공개';
+      var reg = t.regDate === '미등록' ? '등기 미등록' : ('등기 ' + (t.regDate || '-'));
+      return '<tr>' +
+        '<td class="tx-date">' + esc(dotDate(t.date)) + '</td>' +
+        '<td class="' + (hiddenDong ? 'tx-hidden' : '') + '">' + esc(t.dong) + '</td>' +
+        '<td>' + esc(t.floor) + '</td>' +
+        '<td class="tx-price">' + esc(t.priceText || fmtPrice(t.price)) + '</td>' +
+        '<td class="tx-badges"><span class="tx-reg">' + esc(reg) + '</span>' + badge + '</td>' +
+      '</tr>';
+    }).join('');
+
+    $('marketInfo').innerHTML =
+      infoRow('호가 범위', esc(m.priceRangeText || '-') + ' <span class="muted">· 매매 ' + esc(m.listingsCount || (d.listings || []).length) + '개 · 중개사 ' + esc(m.brokerEntries || '') + '건</span>') +
+      infoRow('매매/전세 흐름', '매매 ' + esc(fmtPrice(s.rebAvg)) + ' · 전세 ' + esc(fmtPrice(s.jeonseCurrent)) + ' · 갭 ' + esc(fmtPrice(s.gap)) + ' (' + esc(s.gapRate || '') + ')') +
+      infoRow('3년 내 실거래', '최고 ' + esc(fmtPrice(s.high3y)) + ' · 최저 ' + esc(fmtPrice(s.low3y))) +
+      infoRow('KB시세', esc(fmtPrice(s.kb))) +
+      infoRow('한국부동산원', esc(fmtPrice(s.rebLow)) + ' ~ ' + esc(fmtPrice(s.rebHigh)) + ' <span class="muted">(' + esc(dotDate(s.rebDate)) + ' 기준)</span>') +
+      '<div class="info-time">데이터 기준 시각: <b>' + esc(m.dataTime || '-') + '</b> <span class="muted">(실거래 ' + esc(txTimeShort(m)) + ' 확인)</span></div>';
+
+    if (m.naverComplexUrl) $('linkNaver').setAttribute('href', m.naverComplexUrl);
+    if (m.naverTransactionUrl) $('linkTx').setAttribute('href', m.naverTransactionUrl);
+  }
+
+  function infoRow(k, vHtml) {
+    return '<div class="info-row"><span class="info-k">' + esc(k) + '</span><span class="info-v">' + vHtml + '</span></div>';
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderChips();
+    renderSort();
+    renderList();
+    renderMarket();
+    updateSourceStatus();
+  }
+
+  /* ---------------- 데이터 로딩/새로고침 ---------------- */
+
+  function loadBundled() {
+    if (window.__BUNDLED_LISTINGS__ && Array.isArray(window.__BUNDLED_LISTINGS__.listings)) {
+      return Promise.resolve(window.__BUNDLED_LISTINGS__);
+    }
+    return fetch('listings.json', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  function fetchJsonOnce(url) {
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, NETWORK_TIMEOUT_MS) : null;
+
+    var requestUrl = url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+
+    return fetch(requestUrl, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  // 같은 출처(./listings.json, GitHub Pages) → GitHub raw 순서로 시도.
+  // Android 앱(file://)처럼 http(s)가 아니면 GitHub raw만 시도한다.
+  function fetchLatestJson() {
+    var rawUrl = (S.data && S.data.meta && S.data.meta.rawDataUrl) || RAW_URL;
+    var urls = [];
+    if (location.protocol === 'http:' || location.protocol === 'https:') urls.push('listings.json');
+    if (rawUrl && urls.indexOf(rawUrl) < 0) urls.push(rawUrl);
+    var i = 0;
+    function next() {
+      if (i >= urls.length) return Promise.reject(new Error('모든 데이터 소스 연결 실패'));
+      var url = urls[i++];
+      return fetchJsonOnce(url).then(function (json) {
+        if (!json || !Array.isArray(json.listings) || json.listings.length === 0) {
+          throw new Error('데이터 형식 오류');
+        }
+        return json;
+      }).catch(function () { return next(); });
+    }
+    return next();
+  }
+
+  function refresh(manual) {
+    if (S.busy) return Promise.resolve();
+    S.busy = true;
+    setRefreshUI(true);
+    if (manual) showToast('최신 데이터를 확인하는 중…', 'info', 1500);
+
+    return fetchLatestJson().then(function (json) {
+      S.data = json;
+      S.source = 'live';
+      renderAll();
+      if (manual) {
+        showToast('최신 데이터로 업데이트했습니다 (' + ((json.meta && json.meta.dataTime) || '') + ')', 'ok', 2500);
+      }
+    }).catch(function () {
+      if (!S.data) {
+        if (manual) showToast('데이터를 불러오지 못했습니다', 'warn', 2500);
+        return;
+      }
+      if (S.source !== 'live') S.source = 'fallback';
+      updateSourceStatus();
+      if (manual) {
+        if (S.source === 'live') {
+          showToast('최신 데이터 확인 실패 — 현재 표시 중인 데이터를 유지합니다', 'warn', 2600);
+        } else {
+          showToast('최신 데이터를 불러오지 못해 내장 데이터를 표시합니다', 'warn', 2600);
+        }
+      }
+    }).then(function () {
+      S.busy = false;
+      setRefreshUI(false);
+    });
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+
+  function bindEvents() {
+    $('refreshBtn').addEventListener('click', function () { refresh(true); });
+
+    $('chips').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      S.filter = btn.getAttribute('data-filter') || 'all';
+      renderChips();
+      renderList();
+    });
+
+    $('sortGroup').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-sort]') : null;
+      if (!btn) return;
+      S.sort = btn.getAttribute('data-sort') || 'price_asc';
+      renderSort();
+      renderList();
+    });
+
+    var input = $('searchInput');
+    input.addEventListener('input', function () {
+      S.query = input.value;
+      $('clearSearch').hidden = !input.value;
+      renderList();
+    });
+    $('clearSearch').addEventListener('click', function () {
+      input.value = '';
+      S.query = '';
+      $('clearSearch').hidden = true;
+      renderList();
+      input.focus();
+    });
+
+    $('listingList').addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.listing') : null;
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      var nowOpen = !S.expanded[id];
+      if (nowOpen) S.expanded[id] = true; else delete S.expanded[id];
+      card.classList.toggle('open', nowOpen);
+      var hint = card.querySelector('.l-hint');
+      if (hint) hint.textContent = nowOpen ? '설명 접기 ▴' : '중개사 설명 보기 ▾';
+    });
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', tabs[j] === btn);
+          var panelId = 'tab-' + btn.getAttribute('data-tab');
+          var panels = document.querySelectorAll('.tab-panel');
+          for (var k = 0; k < panels.length; k++) {
+            panels[k].classList.toggle('active', panels[k].id === panelId);
+          }
+          window.scrollTo(0, 0);
+        });
+      })(tabs[i]);
+    }
+  }
+
+  /* ---------------- 시작 ---------------- */
+
+  function init() {
+    bindEvents();
+    loadBundled().then(function (data) {
+      S.data = data;
+      S.source = 'bundled';
+      renderAll();
+      refresh(false);
+    }).catch(function () {
+      refresh(true);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
