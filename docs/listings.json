@@ -4,17 +4,17 @@
     "complexName": "힐스테이트운정",
     "location": "경기도 파주시 목동동",
     "area": "85.37B㎡ (전용 59.98B)",
-    "dataTime": "2026-12-23 13:05",
-    "txCheckedTime": "2026-12-23 14:12",
-    "updatedAt": "2026-12-23T13:05:00+09:00",
-    "listingsCount": 51,
-    "brokerEntries": 214,
+    "dataTime": "2026-12-23 18:05",
+    "txCheckedTime": "2026-12-23 18:15",
+    "updatedAt": "2026-12-23T18:05:00+09:00",
+    "listingsCount": 52,
+    "brokerEntries": 215,
     "priceMin": 47000,
     "priceMax": 60000,
     "priceRangeText": "4억 7,000 ~ 6억",
     "counts": {
       "세안고": 23,
-      "실입주": 25,
+      "실입주": 26,
       "입주조건 미기재": 3
     },
     "txWindow": "2026.11.23 ~ 2026.12.23",
@@ -447,7 +447,7 @@
       "price": 50000,
       "priceMax": null,
       "brokers": 2,
-      "confirmDate": "2026-12-19",
+      "confirmDate": "2026-12-23",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -529,7 +529,7 @@
       "price": 51000,
       "priceMax": null,
       "brokers": 10,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-23",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -836,7 +836,7 @@
       "brokers": 5,
       "confirmDate": "2026-12-18",
       "change": "down",
-      "changeCount": 2,
+      "changeCount": 3,
       "status": "세안고",
       "tags": [
         "세안고",
@@ -855,7 +855,7 @@
       "price": 53000,
       "priceMax": null,
       "brokers": 3,
-      "confirmDate": "2026-12-17",
+      "confirmDate": "2026-12-23",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -890,6 +890,26 @@
     },
     {
       "id": 40,
+      "dong": "903동",
+      "floorText": "고/29층층",
+      "direction": "남서향",
+      "price": 54000,
+      "priceMax": null,
+      "brokers": 1,
+      "confirmDate": "2026-12-23",
+      "change": null,
+      "changeCount": 0,
+      "status": "실입주",
+      "tags": [
+        "로얄층",
+        "학군 좋음",
+        "실입주"
+      ],
+      "desc": "관리의 끝 실입가능한 로열층 로열동 59B 산내초 운정고 학군좋은 힐스",
+      "priceText": "5억 4,000"
+    },
+    {
+      "id": 41,
       "dong": "919동",
       "floorText": "고/29층",
       "direction": "남동향",
@@ -909,14 +929,14 @@
       "priceText": "5억 4,000"
     },
     {
-      "id": 41,
+      "id": 42,
       "dong": "915동",
       "floorText": "8/20층",
       "direction": "남동향",
       "price": 55000,
       "priceMax": null,
       "brokers": 12,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-23",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -929,7 +949,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 42,
+      "id": 43,
       "dong": "902동",
       "floorText": "26/29층",
       "direction": "남서향",
@@ -949,7 +969,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 43,
+      "id": 44,
       "dong": "918동",
       "floorText": "중/29층",
       "direction": "남동향",
@@ -969,7 +989,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 44,
+      "id": 45,
       "dong": "914동",
       "floorText": "저/20층",
       "direction": "남동향",
@@ -989,7 +1009,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 45,
+      "id": 46,
       "dong": "909동",
       "floorText": "저/29층",
       "direction": "남동향",
@@ -1009,7 +1029,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 46,
+      "id": 47,
       "dong": "905동",
       "floorText": "중/27층",
       "direction": "남서향",
@@ -1029,7 +1049,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 47,
+      "id": 48,
       "dong": "909동",
       "floorText": "중/29층",
       "direction": "남동향",
@@ -1048,7 +1068,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 48,
+      "id": 49,
       "dong": "918동",
       "floorText": "고/29층",
       "direction": "남동향",
@@ -1068,7 +1088,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 49,
+      "id": 50,
       "dong": "910동",
       "floorText": "고/29층",
       "direction": "남서향",
@@ -1088,7 +1108,7 @@
       "priceText": "5억 5,000"
     },
     {
-      "id": 50,
+      "id": 51,
       "dong": "910동",
       "floorText": "고/29층",
       "direction": "남서향",
@@ -1108,7 +1128,7 @@
       "priceText": "5억 8,000"
     },
     {
-      "id": 51,
+      "id": 52,
       "dong": "901동",
       "floorText": "고/29층",
       "direction": "남서향",
