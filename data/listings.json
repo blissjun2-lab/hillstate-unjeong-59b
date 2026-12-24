@@ -4,18 +4,18 @@
     "complexName": "힐스테이트운정",
     "location": "경기도 파주시 목동동",
     "area": "85.37B㎡ (전용 59.98B)",
-    "dataTime": "2026-12-24 09:15",
-    "txCheckedTime": "2026-12-24 09:15",
-    "updatedAt": "2026-12-24T09:15:00+09:00",
+    "dataTime": "2026-12-24 13:15",
+    "txCheckedTime": "2026-12-24 13:15",
+    "updatedAt": "2026-12-24T13:15:00+09:00",
     "listingsCount": 52,
-    "brokerEntries": 211,
+    "brokerEntries": 213,
     "priceMin": 47000,
     "priceMax": 60000,
     "priceRangeText": "4억 7,000 ~ 6억",
     "counts": {
-      "세안고": 23,
-      "실입주": 26,
-      "입주조건 미기재": 3
+      "세안고": 24,
+      "실입주": 24,
+      "입주조건 미기재": 4
     },
     "txWindow": "2026.11.24 ~ 2026.12.24",
     "txCount": 5,
@@ -104,8 +104,8 @@
       "direction": "남동향",
       "price": 47000,
       "priceMax": null,
-      "brokers": 2,
-      "confirmDate": "2026-12-23",
+      "brokers": 3,
+      "confirmDate": "2026-12-24",
       "change": "down",
       "changeCount": 1,
       "status": "세안고",
@@ -115,7 +115,7 @@
         "상가 이용편리",
         "세안고"
       ],
-      "desc": "59B. 착한가격. 주차편리. 상가이용편리. 세안고 / 59B 낮은층 아님, 세안고 집상태 최상, 생활권편리 채광굿 (현대1등 '천사의가격' 1곳 빠짐)",
+      "desc": "59B. 착한가격. 주차편리. 상가이용편리. 세안고 / 59B 낮은층 아님, 세안고 집상태 최상, 생활권편리 채광굿 / 천사의가격 세안고…햇살풍부한라인 (현대1등 '천사의가격' 1곳 복귀, 확인 12.24)",
       "priceText": "4억 7,000"
     },
     {
@@ -147,7 +147,7 @@
       "price": 48000,
       "priceMax": null,
       "brokers": 3,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -182,11 +182,11 @@
       "id": 5,
       "dong": "906동",
       "floorText": "2/29층",
-      "direction": "남동향",
+      "direction": "남서향",
       "price": 49000,
       "priceMax": null,
       "brokers": 17,
-      "confirmDate": "2026-12-23",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -206,7 +206,7 @@
       "price": 49000,
       "priceMax": null,
       "brokers": 1,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -269,17 +269,37 @@
       "confirmDate": "2026-12-24",
       "change": "down",
       "changeCount": 2,
-      "status": "실입주",
+      "status": "세안고",
       "tags": [
+        "갭투 물건(1곳)",
         "빠른 입주",
         "2월 입주협의",
         "막힘없는 뷰"
       ],
-      "desc": "막힘없는 예쁜단지뷰…빠른 입주 가능 / 급귀한입주매물 / 2월입주협의 / 입주협의 등 11곳 (세안고 없음)",
+      "desc": "막힘없는 예쁜단지뷰…빠른 입주 가능 / 급귀한입주매물 / 2월입주협의 / 입주협의 등 13곳 + 태인부동산 'GTX 27년상반기 동탄개통 입.주.59B…갭투물건다' (갭투물건 1곳)",
       "priceText": "4억 9,800"
     },
     {
       "id": 10,
+      "dong": "906동",
+      "floorText": "22/29층",
+      "direction": "남동향",
+      "price": 50000,
+      "priceMax": null,
+      "brokers": 11,
+      "confirmDate": "2026-12-24",
+      "change": null,
+      "changeCount": 0,
+      "status": "실입주",
+      "tags": [
+        "공실",
+        "즉시입주(11곳 전부)"
+      ],
+      "desc": "59B 공실 바로 입주가능해요 / 공실 바로입주 / 즉시입주되는 59B 공실 / 공실. 즉시입주가능 / 공실, 즉시입주 / 즉시입주 / 공실 빠른입주 / 공실 59B / 「현공실」 — 11곳 전부 공실·즉시입주",
+      "priceText": "5억"
+    },
+    {
+      "id": 11,
       "dong": "925동",
       "floorText": "10/29층",
       "direction": "남동향",
@@ -298,47 +318,7 @@
       "priceText": "5억"
     },
     {
-      "id": 11,
-      "dong": "924동",
-      "floorText": "26/29층",
-      "direction": "남동향",
-      "price": 50000,
-      "priceMax": 53000,
-      "brokers": 12,
-      "confirmDate": "2026-12-23",
-      "change": "down",
-      "changeCount": 1,
-      "status": "세안고",
-      "tags": [
-        "세안고",
-        "28.9만기",
-        "GTX 역세권",
-        "가격범위 묶음"
-      ],
-      "desc": "세안고 59B 28.9만기 / 59B 세안고 28.9입주협의 / 세안고, 28년9월 / 28년만기 세안고 / 세안고 매매 / Top. 59B 세안고 / 세안고, GTX역세권 / 세안고 등 9곳, 입주협의 1곳",
-      "priceText": "5억 ~ 5억 3,000"
-    },
-    {
       "id": 12,
-      "dong": "906동",
-      "floorText": "22/29층",
-      "direction": "남동향",
-      "price": 50000,
-      "priceMax": null,
-      "brokers": 11,
-      "confirmDate": "2026-12-23",
-      "change": null,
-      "changeCount": 0,
-      "status": "실입주",
-      "tags": [
-        "공실",
-        "즉시입주(11곳 전부)"
-      ],
-      "desc": "59B 공실 바로 입주가능해요 / 공실 바로입주 / 즉시입주되는 59B 공실 / 공실. 즉시입주가능 / 공실, 즉시입주 / 즉시입주 / 공실 빠른입주 / 공실 59B / 「현공실」 — 11곳 전부 공실·즉시입주",
-      "priceText": "5억"
-    },
-    {
-      "id": 13,
       "dong": "905동",
       "floorText": "25/27층",
       "direction": "남서향",
@@ -359,7 +339,50 @@
       "priceText": "5억"
     },
     {
+      "id": 13,
+      "dong": "924동",
+      "floorText": "26/29층",
+      "direction": "남동향",
+      "price": 50000,
+      "priceMax": 53000,
+      "brokers": 12,
+      "confirmDate": "2026-12-23",
+      "change": "down",
+      "changeCount": 1,
+      "status": "세안고",
+      "tags": [
+        "세안고",
+        "28.9만기",
+        "GTX 역세권",
+        "가격범위 묶음"
+      ],
+      "desc": "세안고 59B 28.9만기 / 59B 세안고 28.9입주협의 / 세안고, 28년9월 / 28년만기 세안고 / 세안고 매매 / Top. 59B 세안고 / 세안고, GTX역세권 / 세안고 등 9곳, 입주협의 1곳",
+      "priceText": "5억 ~ 5억 3,000"
+    },
+    {
       "id": 14,
+      "dong": "914동",
+      "floorText": "고/20층",
+      "direction": "남서향",
+      "price": 50000,
+      "priceMax": null,
+      "brokers": 5,
+      "confirmDate": "2026-12-24",
+      "change": null,
+      "changeCount": 0,
+      "status": "세안고",
+      "tags": [
+        "남서향",
+        "로얄동",
+        "학교 근접",
+        "세안고",
+        "전세안고(1곳)"
+      ],
+      "desc": "귀한남서향…세안고 / 59B 세안고 로얄동 / 초중고 학교근접…세안고 / 59B 세안고. 컨디션 좋음 / 전세안고 초등학교 상가 가까운 입구동 (모아공인중개사무소 1곳 복귀, 확인 12.24)",
+      "priceText": "5억"
+    },
+    {
+      "id": 15,
       "dong": "923동",
       "floorText": "저/29층",
       "direction": "남동향",
@@ -376,27 +399,6 @@
         "층간소음 무"
       ],
       "desc": "59B. 늦은입주. 필로티로 층간소음 걱정 무 / 귀한 필로티…27년 하반기 입주",
-      "priceText": "5억"
-    },
-    {
-      "id": 15,
-      "dong": "923동",
-      "floorText": "저/29층",
-      "direction": "남동향",
-      "price": 50000,
-      "priceMax": null,
-      "brokers": 2,
-      "confirmDate": "2026-12-23",
-      "change": null,
-      "changeCount": 0,
-      "status": "실입주",
-      "tags": [
-        "입주협의",
-        "단지뷰",
-        "GTX 도보",
-        "관리 굿"
-      ],
-      "desc": "59B 예쁜 단지뷰 입주협의 전자계약 / 59B. GTX도보가. 관리굿.",
       "priceText": "5억"
     },
     {
@@ -421,27 +423,6 @@
     },
     {
       "id": 17,
-      "dong": "914동",
-      "floorText": "고/20층",
-      "direction": "남서향",
-      "price": 50000,
-      "priceMax": null,
-      "brokers": 4,
-      "confirmDate": "2026-12-22",
-      "change": null,
-      "changeCount": 0,
-      "status": "세안고",
-      "tags": [
-        "남서향",
-        "로얄동",
-        "학교 근접",
-        "세안고"
-      ],
-      "desc": "귀한남서향…세안고 / 59B 세안고 로얄동 / 초중고 학교근접…세안고 / 59B 세안고. 컨디션 좋음 (전세안고 입구동 1곳 빠짐)",
-      "priceText": "5억"
-    },
-    {
-      "id": 18,
       "dong": "901동",
       "floorText": "중/29층",
       "direction": "남서향",
@@ -461,7 +442,7 @@
       "priceText": "5억"
     },
     {
-      "id": 19,
+      "id": 18,
       "dong": "904동",
       "floorText": "고/29층",
       "direction": "남서향",
@@ -482,7 +463,7 @@
       "priceText": "5억 ~ 5억 5,000"
     },
     {
-      "id": 20,
+      "id": 19,
       "dong": "906동",
       "floorText": "고/29층",
       "direction": "남동향",
@@ -501,6 +482,25 @@
       "priceText": "5억"
     },
     {
+      "id": 20,
+      "dong": "923동",
+      "floorText": "저/29층",
+      "direction": "남동향",
+      "price": 50000,
+      "priceMax": null,
+      "brokers": 1,
+      "confirmDate": "2026-12-08",
+      "change": null,
+      "changeCount": 0,
+      "status": "입주조건 미기재",
+      "tags": [
+        "GTX 도보",
+        "관리 굿"
+      ],
+      "desc": "59B. GTX도보가. 관리굿. (현대베스트 '59B 예쁜 단지뷰 입주협의 전자계약' 1곳 빠짐 → 입주조건 미기재)",
+      "priceText": "5억"
+    },
+    {
       "id": 21,
       "dong": "921동",
       "floorText": "저/29층",
@@ -508,7 +508,7 @@
       "price": 50500,
       "priceMax": null,
       "brokers": 3,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -529,7 +529,7 @@
       "price": 51000,
       "priceMax": null,
       "brokers": 10,
-      "confirmDate": "2026-12-23",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -544,26 +544,6 @@
     },
     {
       "id": 23,
-      "dong": "919동",
-      "floorText": "저/29층",
-      "direction": "남동향",
-      "price": 51000,
-      "priceMax": null,
-      "brokers": 8,
-      "confirmDate": "2026-12-24",
-      "change": null,
-      "changeCount": 0,
-      "status": "실입주",
-      "tags": [
-        "GTX 근접",
-        "입주협의",
-        "27년 2월 입주"
-      ],
-      "desc": "입주협의 다수 (GTX근접. 입주협의 / 27년2월입주 등) — 세안고 없음",
-      "priceText": "5억 1,000"
-    },
-    {
-      "id": 24,
       "dong": "915동",
       "floorText": "저/20층",
       "direction": "남서향",
@@ -580,6 +560,26 @@
         "공원뷰"
       ],
       "desc": "1등추천 최상의 로얄동 남서향 사계절 아름다운 아늑한 공원뷰… (현대1등 / 입주조건 문구 없음)",
+      "priceText": "5억 1,000"
+    },
+    {
+      "id": 24,
+      "dong": "919동",
+      "floorText": "저/29층",
+      "direction": "남동향",
+      "price": 51000,
+      "priceMax": null,
+      "brokers": 8,
+      "confirmDate": "2026-12-24",
+      "change": null,
+      "changeCount": 0,
+      "status": "실입주",
+      "tags": [
+        "GTX 근접",
+        "입주협의",
+        "27년 2월 입주"
+      ],
+      "desc": "입주협의 다수 (GTX근접. 입주협의 / 27년2월입주 등) — 세안고 없음",
       "priceText": "5억 1,000"
     },
     {
@@ -625,6 +625,25 @@
     },
     {
       "id": 27,
+      "dong": "920동",
+      "floorText": "5/29층",
+      "direction": "남동향",
+      "price": 52000,
+      "priceMax": null,
+      "brokers": 1,
+      "confirmDate": "2026-12-24",
+      "change": null,
+      "changeCount": 0,
+      "status": "실입주",
+      "tags": [
+        "빠른 입주",
+        "GTX A 역사 최단거리"
+      ],
+      "desc": "빠른입주가능 1등추천드림 GTXA역사 최단거리 인접라인 교통편리… (현대1등)",
+      "priceText": "5억 2,000"
+    },
+    {
+      "id": 28,
       "dong": "907동",
       "floorText": "24/29층",
       "direction": "남동향",
@@ -642,25 +661,6 @@
         "갱신"
       ],
       "desc": "27년2월입주 아니면 전세끼고 / 혹은 전세안고 / 갱신 세안고 갭 매매 / 세안고 2곳 / 세안고 환상의 조경뷰 — 6곳 세안고, 미기재 2곳",
-      "priceText": "5억 2,000"
-    },
-    {
-      "id": 28,
-      "dong": "920동",
-      "floorText": "5/29층",
-      "direction": "남동향",
-      "price": 52000,
-      "priceMax": null,
-      "brokers": 1,
-      "confirmDate": "2026-12-22",
-      "change": null,
-      "changeCount": 0,
-      "status": "실입주",
-      "tags": [
-        "빠른 입주",
-        "GTX A 역사 최단거리"
-      ],
-      "desc": "빠른입주가능 1등추천드림 GTXA역사 최단거리 인접라인 교통편리… (현대1등)",
       "priceText": "5억 2,000"
     },
     {
@@ -793,7 +793,7 @@
       "price": 53000,
       "priceMax": null,
       "brokers": 8,
-      "confirmDate": "2026-12-23",
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -912,20 +912,21 @@
       "id": 41,
       "dong": "915동",
       "floorText": "8/20층",
-      "direction": "남동향",
+      "direction": "남서향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 11,
-      "confirmDate": "2026-12-23",
+      "brokers": 12,
+      "confirmDate": "2026-12-24",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
       "tags": [
         "세안고·전세안고",
         "27년 2월 만기",
-        "28년 하반기 입주"
+        "28년 하반기 입주",
+        "모아 신규"
       ],
-      "desc": "세안고 또는 28년 하반기 입주 / 전세안고 / 갭투자 굿·전세안고 / 세안고. 27년 2월 협의 / 전세안고 27년2월만기 / 세안고 / 27년2월만기 / 입주협의 / 27.2입주협의 / 세안고 2곳 — 세안고·전세안고 9곳, 입주협의 2곳",
+      "desc": "세안고 또는 28년 하반기 입주 / 전세안고 / 갭투자 굿·전세안고 / 세안고. 27년 2월 협의 / 전세안고 27년2월만기 / 세안고 / 27년2월만기 / 입주협의 / 27.2입주협의 / 세안고 2곳 / GTX역, 초등학교 가까운동 세안고 또는 입주협의 (모아 12.24 신규) — 12곳",
       "priceText": "5억 5,000"
     },
     {
@@ -970,26 +971,6 @@
     },
     {
       "id": 44,
-      "dong": "914동",
-      "floorText": "저/20층",
-      "direction": "남동향",
-      "price": 55000,
-      "priceMax": null,
-      "brokers": 5,
-      "confirmDate": "2026-12-22",
-      "change": null,
-      "changeCount": 0,
-      "status": "세안고",
-      "tags": [
-        "세안고",
-        "월세안고",
-        "조경뷰"
-      ],
-      "desc": "…세안고 조경뷰짱 / 월세안고 2곳 / 세안고 / 59B 출입구 월세안고 → 5곳 모두 세안고·월세안고",
-      "priceText": "5억 5,000"
-    },
-    {
-      "id": 45,
       "dong": "903동",
       "floorText": "고/29층",
       "direction": "남서향",
@@ -1007,6 +988,26 @@
         "가격 상승"
       ],
       "desc": "관리의 끝 실입가능한 로열층 로열동 59B 산내초 운정고 학군좋은 힐스 (아이파크(IPARK)원부동산 / 5억 4,000→5억 5,000 상승)",
+      "priceText": "5억 5,000"
+    },
+    {
+      "id": 45,
+      "dong": "914동",
+      "floorText": "저/20층",
+      "direction": "남동향",
+      "price": 55000,
+      "priceMax": null,
+      "brokers": 5,
+      "confirmDate": "2026-12-22",
+      "change": null,
+      "changeCount": 0,
+      "status": "세안고",
+      "tags": [
+        "세안고",
+        "월세안고",
+        "조경뷰"
+      ],
+      "desc": "…세안고 조경뷰짱 / 월세안고 2곳 / 세안고 / 59B 출입구 월세안고 → 5곳 모두 세안고·월세안고",
       "priceText": "5억 5,000"
     },
     {
