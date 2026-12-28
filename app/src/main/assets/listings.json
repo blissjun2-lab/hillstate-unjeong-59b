@@ -4,17 +4,17 @@
     "complexName": "힐스테이트운정",
     "location": "경기도 파주시 목동동",
     "area": "85.37B㎡ (전용 59.98B)",
-    "dataTime": "2026-12-28 09:40",
-    "txCheckedTime": "2026-12-28 09:40",
-    "updatedAt": "2026-12-28T09:40:00+09:00",
-    "listingsCount": 51,
-    "brokerEntries": 221,
+    "dataTime": "2026-12-28 13:20",
+    "txCheckedTime": "2026-12-28 13:20",
+    "updatedAt": "2026-12-28T13:20:00+09:00",
+    "listingsCount": 52,
+    "brokerEntries": 227,
     "priceMin": 47000,
     "priceMax": 60000,
     "priceRangeText": "4억 7,000 ~ 6억",
     "counts": {
       "세안고": 25,
-      "실입주": 23,
+      "실입주": 24,
       "입주조건 미기재": 3
     },
     "txWindow": "2026.11.28 ~ 2026.12.28",
@@ -105,7 +105,7 @@
       "price": 47000,
       "priceMax": null,
       "brokers": 3,
-      "confirmDate": "2026-12-26",
+      "confirmDate": "2026-12-28",
       "change": "down",
       "changeCount": 1,
       "status": "세안고",
@@ -122,8 +122,8 @@
       "direction": "남서향",
       "price": 48000,
       "priceMax": null,
-      "brokers": 2,
-      "confirmDate": "2026-12-24",
+      "brokers": 3,
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -131,7 +131,7 @@
         "세안고",
         "전세안고"
       ],
-      "desc": "o59B. 세안고 투자매물. 28.05만기. 전자계약O. / 59B 전세안고 학교,학원가,중심상가근접 생활편리동",
+      "desc": "59B 전세안고 학교,학원가,중심상가근접 생활편리동 / 급착한천사의가격투자로세안고 햇살가득한 댁 거주환경 참좋은아파트 입니다 / o59B. 세안고 투자매물. 28.05만기. 전자계약O.",
       "priceText": "4억 8,000"
     },
     {
@@ -141,18 +141,19 @@
       "direction": "남동향",
       "price": 48000,
       "priceMax": null,
-      "brokers": 4,
+      "brokers": 5,
       "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
       "tags": [
         "세안고",
+        "전세안고",
         "로얄동·층",
         "고층뷰",
         "GTX"
       ],
-      "desc": "GTXA도보권투자매물추천드림전자계약우대금리거주하기참좋은곳인프라짱행복이솔솔 / 59B. 급매. 가격굿. GTX도보가능. 고층 예쁜 단지뷰. 세안고 / 기단 59B, 조정가능, 고층뷰, 넓은동간거리, GTX인접, 세안고 / 59B ,세안고 , 로얄동. 집상태굿. 햇살잘들어요",
+      "desc": "GTXA도보권투자매물추천드림전자계약우대금리거주하기참좋은곳인프라짱행복이솔솔 / 기단 59B, 조정가능, 고층뷰, 넓은동간거리, GTX인접, 세안고 / 저렴,25B, 로얄층 투자강추 전세안고, 절충가능, GTX 도보권 / 59B. 급매. 가격굿. GTX도보가능. 고층 예쁜 단지뷰. 세안고 / 59B ,세안고 , 로얄동. 집상태굿. 햇살잘들어요",
       "priceText": "4억 8,000"
     },
     {
@@ -181,7 +182,7 @@
       "price": 49000,
       "priceMax": null,
       "brokers": 17,
-      "confirmDate": "2026-12-26",
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -220,7 +221,7 @@
       "price": 49000,
       "priceMax": null,
       "brokers": 2,
-      "confirmDate": "2026-12-22",
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -361,8 +362,8 @@
       "direction": "남서향",
       "price": 50000,
       "priceMax": null,
-      "brokers": 4,
-      "confirmDate": "2026-12-22",
+      "brokers": 5,
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -370,7 +371,7 @@
         "세안고",
         "갱신권"
       ],
-      "desc": "59B. 가격 굿. 햇살가득. 중심상가 가까운동. 컨디션 좋음. 세안고 / o59B. 세안고. 갱신권O. 소액투자추천. 상가근접동. 전자계약O / 59B. 세안고. 전면동 굿뷰 컨디션도 굿 / 59B.세안고 햇살가득 따뜻한집. 상권이용편리. 관리잘된집 전자계약",
+      "desc": "27년6월입주 전자계약우대금리 남서향화창한라인 햇살풍부상권이용편리 / 59B. 가격 굿. 햇살가득. 중심상가 가까운동. 컨디션 좋음. 세안고 / o59B. 세안고. 갱신권O. 소액투자추천. 상가근접동. 전자계약O / 59B. 세안고. 전면동 굿뷰 컨디션도 굿 / 59B.세안고 햇살가득 따뜻한집. 상권이용편리. 관리잘된집 전자계약",
       "priceText": "5억"
     },
     {
@@ -421,7 +422,7 @@
       "price": 50000,
       "priceMax": null,
       "brokers": 3,
-      "confirmDate": "2026-12-24",
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -635,7 +636,7 @@
       "price": 52000,
       "priceMax": null,
       "brokers": 9,
-      "confirmDate": "2026-12-23",
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -730,9 +731,9 @@
       "price": 52000,
       "priceMax": null,
       "brokers": 1,
-      "confirmDate": "2026-12-01",
-      "change": "up",
-      "changeCount": 1,
+      "confirmDate": "2026-12-28",
+      "change": null,
+      "changeCount": 0,
       "status": "실입주",
       "tags": [
         "입주협의"
@@ -975,8 +976,8 @@
       "direction": "남동향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 4,
-      "confirmDate": "2026-12-25",
+      "brokers": 5,
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "세안고",
@@ -986,7 +987,7 @@
         "공원뷰",
         "GTX"
       ],
-      "desc": "59B 출입구 월세안고 학교근접 엘베2대 전자계약가능 / o힐스운정59B. 전자계약O. 월세안고. 산내공원 예쁜뷰. / 59B 인기동 ,월세 안고 산내초 운정고 GTX근접동 전자계약 우대금리 / 59B타입. 전자계약가능. 산내공원예쁜뷰. 통학가까운동. 세안고",
+      "desc": "학군.교통.학원.인프라.거주환경 참 좋은아파트 세안고 조경뷰짱 행복이솔솔 / 59B 출입구 월세안고 학교근접 엘베2대 전자계약가능 / 59B 인기동 ,월세 안고 산내초 운정고 GTX근접동 전자계약 우대금리 / o힐스운정59B. 전자계약O. 월세안고. 산내공원 예쁜뷰. / 59B타입. 전자계약가능. 산내공원예쁜뷰. 통학가까운동. 세안고",
       "priceText": "5억 5,000"
     },
     {
@@ -1015,8 +1016,8 @@
       "direction": "남서향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 4,
-      "confirmDate": "2026-12-25",
+      "brokers": 5,
+      "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
       "status": "실입주",
@@ -1024,7 +1025,7 @@
         "입주협의",
         "27년 2월 입주"
       ],
-      "desc": "59B입주 협의,홈 플러스가까운동,학원 병원 밀집지역깨끗하고전망굿전자계약 / 59B 27년 여유로운 협의입주 남서향 햇살풍부 중심상권 이용편리한라인 / 기단 59B, 넓은동간거리, 상권인접, 27년2월협의 / 59B 남서향 늦은입주 학원가 상권 이용편의 전자계약",
+      "desc": "59B , 남서향 27. 입주협의 인프라짱 / 59B입주 협의,홈 플러스가까운동,학원 병원 밀집지역깨끗하고전망굿전자계약 / 59B 27년 여유로운 협의입주 남서향 햇살풍부 중심상권 이용편리한라인 / 기단 59B, 넓은동간거리, 상권인접, 27년2월협의 / 59B 남서향 늦은입주 학원가 상권 이용편의 전자계약",
       "priceText": "5억 5,000"
     },
     {
@@ -1063,6 +1064,24 @@
         "GTX"
       ],
       "desc": "59B ,입주가 주인거주, 산내공원전망,GTX근접",
+      "priceText": "5억 5,000"
+    },
+    {
+      "id": 50,
+      "dong": "910동",
+      "floorText": "고/29층",
+      "direction": "남서향",
+      "price": 55000,
+      "priceMax": null,
+      "brokers": 1,
+      "confirmDate": "2026-12-28",
+      "change": null,
+      "changeCount": 0,
+      "status": "실입주",
+      "tags": [
+        "주인거주"
+      ],
+      "desc": "59B,주인거주관리최상,시스템에어컨2대,중문,줄눈,탄성",
       "priceText": "5억 5,000"
     },
     {
