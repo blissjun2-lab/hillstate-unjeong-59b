@@ -4,11 +4,11 @@
     "complexName": "힐스테이트운정",
     "location": "경기도 파주시 목동동",
     "area": "85.37B㎡ (전용 59.98B)",
-    "dataTime": "2026-12-31 18:30",
-    "txCheckedTime": "2026-12-31 18:30",
-    "updatedAt": "2026-12-31T18:30:00+09:00",
+    "dataTime": "2027-01-01 09:24",
+    "txCheckedTime": "2027-01-01 09:24",
+    "updatedAt": "2027-01-01T09:24:00+09:00",
     "listingsCount": 52,
-    "brokerEntries": 227,
+    "brokerEntries": 224,
     "priceMin": 47000,
     "priceMax": 60000,
     "priceRangeText": "4억 7,000 ~ 6억",
@@ -17,7 +17,7 @@
       "실입주": 24,
       "입주조건 미기재": 3
     },
-    "txWindow": "2026.12.01 ~ 2026.12.31",
+    "txWindow": "2026.12.02 ~ 2027.01.01",
     "txCount": 5,
     "naverComplexUrl": "https://fin.land.naver.com/complexes/113942",
     "naverTransactionUrl": "https://fin.land.naver.com/complexes/113942/transaction-price?realEstateType=A01&transactionPyeongTypeNumber=1&transactionTradeType=A1",
@@ -79,8 +79,8 @@
     },
     {
       "date": "2026-12-11",
-      "regDate": "미등록",
-      "dong": "동 미공개",
+      "regDate": "12.24",
+      "dong": "920동",
       "floor": "23층",
       "price": 45000,
       "priceText": "4억 5,000",
@@ -829,10 +829,10 @@
       "direction": "남서향",
       "price": 53000,
       "priceMax": null,
-      "brokers": 5,
+      "brokers": 4,
       "confirmDate": "2026-12-28",
       "change": "down",
-      "changeCount": 3,
+      "changeCount": 2,
       "status": "세안고",
       "tags": [
         "세안고",
@@ -840,7 +840,7 @@
         "로얄동·층",
         "입주협의"
       ],
-      "desc": "59B 남서향 세안고 줄눈탄성 관리잘된집 / 59B 선호동, 세안고 갭투강추 / 투자추천 귀한남서향.로얄동층 승강장상권인프라바로세안고교육환경참좋은아파트짱 / 59B 28.11 입주협의 2in1에어컨 줄눈및 탄성외 / 59B타입. 2in1,줄눈,탄성. 전자계약가능. 세안고 28년11월",
+      "desc": "59B 남서향 세안고 줄눈탄성 관리잘된집 / 59B 선호동, 세안고 갭투강추 / 투자추천 귀한남서향.로얄동층 승강장상권인프라바로세안고교육환경참좋은아파트짱 / 59B 28.11 입주협의 2in1에어컨 줄눈및 탄성외",
       "priceText": "5억 3,000"
     },
     {
@@ -976,7 +976,7 @@
       "direction": "남동향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 5,
+      "brokers": 4,
       "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
@@ -987,7 +987,7 @@
         "공원뷰",
         "GTX"
       ],
-      "desc": "학군.교통.학원.인프라.거주환경 참 좋은아파트 세안고 조경뷰짱 행복이솔솔 / 59B 출입구 월세안고 학교근접 엘베2대 전자계약가능 / 59B 인기동 ,월세 안고 산내초 운정고 GTX근접동 전자계약 우대금리 / o힐스운정59B. 전자계약O. 월세안고. 산내공원 예쁜뷰. / 59B타입. 전자계약가능. 산내공원예쁜뷰. 통학가까운동. 세안고",
+      "desc": "학군.교통.학원.인프라.거주환경 참 좋은아파트 세안고 조경뷰짱 행복이솔솔 / 59B 출입구 월세안고 학교근접 엘베2대 전자계약가능 / 59B 인기동 ,월세 안고 산내초 운정고 GTX근접동 전자계약 우대금리 / o힐스운정59B. 전자계약O. 월세안고. 산내공원 예쁜뷰.",
       "priceText": "5억 5,000"
     },
     {
@@ -997,7 +997,7 @@
       "direction": "남동향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 4,
+      "brokers": 3,
       "confirmDate": "2026-12-21",
       "change": null,
       "changeCount": 0,
@@ -1006,7 +1006,7 @@
         "로얄동·층",
         "입주협의"
       ],
-      "desc": "59B,입주협의,학교인접, 상가인근편리,다양한커뮤니티 편의시설 최고 / Top. 59B 로얄동 빠른입주가능 에어컨 예쁜조경뷰 주인관리 / 59B.커뮤니티시설이용편리.주차편리 / 59B타입. 전자계약가능. 힐스중앙광장 단지조경예쁜동. 에어컨",
+      "desc": "59B,입주협의,학교인접, 상가인근편리,다양한커뮤니티 편의시설 최고 / Top. 59B 로얄동 빠른입주가능 에어컨 예쁜조경뷰 주인관리 / 59B.커뮤니티시설이용편리.주차편리",
       "priceText": "5억 5,000"
     },
     {
