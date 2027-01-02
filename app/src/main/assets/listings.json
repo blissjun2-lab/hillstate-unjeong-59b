@@ -4,11 +4,11 @@
     "complexName": "힐스테이트운정",
     "location": "경기도 파주시 목동동",
     "area": "85.37B㎡ (전용 59.98B)",
-    "dataTime": "2027-01-01 18:12",
-    "txCheckedTime": "2027-01-01 18:12",
-    "updatedAt": "2027-01-01T18:12:00+09:00",
+    "dataTime": "2027-01-02 09:41",
+    "txCheckedTime": "2027-01-02 09:41",
+    "updatedAt": "2027-01-02T09:41:00+09:00",
     "listingsCount": 52,
-    "brokerEntries": 224,
+    "brokerEntries": 222,
     "priceMin": 47000,
     "priceMax": 60000,
     "priceRangeText": "4억 7,000 ~ 6억",
@@ -17,8 +17,8 @@
       "실입주": 24,
       "입주조건 미기재": 3
     },
-    "txWindow": "2026.12.02 ~ 2027.01.01",
-    "txCount": 5,
+    "txWindow": "2026.12.03 ~ 2027.01.02",
+    "txCount": 4,
     "naverComplexUrl": "https://fin.land.naver.com/complexes/113942",
     "naverTransactionUrl": "https://fin.land.naver.com/complexes/113942/transaction-price?realEstateType=A01&transactionPyeongTypeNumber=1&transactionTradeType=A1",
     "rawDataUrl": "https://raw.githubusercontent.com/blissjun2-lab/hillstate-unjeong-59b/main/data/listings.json"
@@ -26,8 +26,8 @@
   "summary": {
     "avg3m": 48690,
     "avg3mCount": 11,
-    "avg1m": 48260,
-    "avg1mCount": 5,
+    "avg1m": 48550,
+    "avg1mCount": 4,
     "recent": 48900,
     "recentDate": "2026-12-21",
     "recentFloor": "27층",
@@ -85,15 +85,6 @@
       "price": 45000,
       "priceText": "4억 5,000",
       "badge": "최저"
-    },
-    {
-      "date": "2026-12-02",
-      "regDate": "12.04",
-      "dong": "913동",
-      "floor": "21층",
-      "price": 47100,
-      "priceText": "4억 7,100",
-      "badge": null
     }
   ],
   "listings": [
@@ -808,7 +799,7 @@
       "direction": "남동향",
       "price": 53000,
       "priceMax": null,
-      "brokers": 4,
+      "brokers": 3,
       "confirmDate": "2026-12-28",
       "change": null,
       "changeCount": 0,
@@ -819,7 +810,7 @@
         "고층뷰",
         "GTX"
       ],
-      "desc": "강추1햇살풍부2동간거리멀리3내부는찐깔끔4GTXA개통임박빠른서울입성5거주짱 / 59B GTX운정역 인접 , 고층 햇살뷰, 홈플 상권 학원 도보이용 / 59B 즉시입주 조용하고 조망좋아요 전자계약가능 / 59B.GTX도보이용가능.홈플상권이용편리.주인거주로관리굿",
+      "desc": "강추1햇살풍부2동간거리멀리3내부는찐깔끔4GTXA개통임박빠른서울입성5거주짱 / 59B GTX운정역 인접 , 고층 햇살뷰, 홈플 상권 학원 도보이용 / 59B 즉시입주 조용하고 조망좋아요 전자계약가능",
       "priceText": "5억 3,000"
     },
     {
@@ -997,7 +988,7 @@
       "direction": "남동향",
       "price": 55000,
       "priceMax": null,
-      "brokers": 3,
+      "brokers": 2,
       "confirmDate": "2026-12-21",
       "change": null,
       "changeCount": 0,
@@ -1006,7 +997,7 @@
         "로얄동·층",
         "입주협의"
       ],
-      "desc": "59B,입주협의,학교인접, 상가인근편리,다양한커뮤니티 편의시설 최고 / Top. 59B 로얄동 빠른입주가능 에어컨 예쁜조경뷰 주인관리 / 59B.커뮤니티시설이용편리.주차편리",
+      "desc": "59B,입주협의,학교인접, 상가인근편리,다양한커뮤니티 편의시설 최고 / Top. 59B 로얄동 빠른입주가능 에어컨 예쁜조경뷰 주인관리",
       "priceText": "5억 5,000"
     },
     {
